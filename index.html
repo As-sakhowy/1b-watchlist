@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>$1B Venture Watchlist &amp; Execution Command Center</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body { overflow-x: hidden; }
+    body {
+      background-color: #060911;
+      color: #e2e8f0;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b1120;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+    input[type="range"] {
+      accent-color: #10b981;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- TOAST NOTIFICATION BANNER -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300">
+    <div id="toast-inner" class="max-w-[calc(100vw-2.5rem)] px-4 py-3 rounded-xl border bg-slate-900/95 border-emerald-500/50 text-emerald-300 shadow-2xl text-xs font-mono flex items-center gap-2.5">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span id="toast-msg">Saved to localStorage</span>
+    </div>
+  </div>
+
+  <!-- 1. STICKY TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-[#060911]/95 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+      <!-- Brand Title & Subtitle + Hamburger (mobile/tablet only) -->
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 shrink-0 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-600 flex items-center justify-center font-mono font-extrabold text-slate-950 text-sm shadow-lg shadow-emerald-500/20">
+            $1B
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white leading-tight">
+                $1B Venture Watchlist &amp; Command Center
+              </h1>
+              <span class="hidden sm:inline text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                QA SE &rarr; AI FOUNDER
+              </span>
+            </div>
+            <p class="hidden sm:block text-[11px] font-mono text-slate-400">
+              Ife, Nigeria &rarr; Global Enterprise AI Reliability &bull; 2026–2034+
+            </p>
+          </div>
+        </div>
+
+        <!-- Hamburger button -->
+        <button id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="header-menu"
+                class="xl:hidden shrink-0 w-10 h-10 inline-flex items-center justify-center rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 transition">
+          <svg id="icon-menu" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- Collapsible menu (always visible on xl+, dropdown below xl) -->
+      <div id="header-menu" class="hidden xl:flex flex-col xl:flex-row xl:flex-wrap xl:items-center gap-3 xl:gap-2 max-h-[calc(100vh-5rem)] overflow-y-auto xl:max-h-none xl:overflow-visible pb-1 xl:pb-0">
+        <!-- Quick Anchor Navigation Links -->
+        <nav class="flex flex-col xl:flex-row xl:flex-wrap xl:items-center gap-1 xl:gap-1.5 xl:mr-1 pt-2 xl:pt-0 border-t border-slate-800/80 xl:border-0">
+          <a href="#wealth-runway" class="menu-link px-3 xl:px-2.5 py-2.5 xl:py-1.5 rounded-lg text-sm xl:text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition">Wealth &amp; Runway</a>
+          <a href="#roadmap-section" class="menu-link px-3 xl:px-2.5 py-2.5 xl:py-1.5 rounded-lg text-sm xl:text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition">8-Phase Roadmap</a>
+          <a href="#directories-section" class="menu-link px-3 xl:px-2.5 py-2.5 xl:py-1.5 rounded-lg text-sm xl:text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition">Startup Directories (19)</a>
+          <a href="#equity-crm-section" class="menu-link px-3 xl:px-2.5 py-2.5 xl:py-1.5 rounded-lg text-sm xl:text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition">Equity CRM &amp; Pitch</a>
+          <a href="#pain-streak-section" class="menu-link px-3 xl:px-2.5 py-2.5 xl:py-1.5 rounded-lg text-sm xl:text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition">Pain Log &amp; Streak</a>
+        </nav>
+
+        <!-- Two Prominent External Links -->
+        <div class="flex flex-col sm:flex-row xl:flex-row gap-2">
+          <a href="https://as-sakhowy.github.io/countdown/" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 xl:py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/40 text-xs font-semibold transition shadow-sm sm:flex-1 xl:flex-none">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>500-Day Countdown</span>
+            <svg class="w-3 h-3 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+
+          <a href="https://as-sakhowy.github.io/QA-AI-LUNCHPAD/" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 xl:py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 text-xs font-semibold transition shadow-sm sm:flex-1 xl:flex-none">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
+            <span>QA-to-AI Launchpad</span>
+            <svg class="w-3 h-3 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+
+        <!-- Export / Import JSON Controls -->
+        <div class="grid grid-cols-2 xl:flex items-center gap-2 xl:gap-1.5 xl:pl-1 xl:border-l border-slate-800">
+          <button onclick="exportBackupJSON()" class="px-2.5 py-2.5 xl:py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-mono transition text-center">
+            Export JSON
+          </button>
+          <label class="cursor-pointer px-2.5 py-2.5 xl:py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-mono transition text-center">
+            Import JSON
+            <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importBackupJSON(event)" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-12">
+
+    <!-- 2. EXECUTIVE KPI HERO & DUAL-ENGINE WEALTH TRACKER -->
+    <section id="wealth-runway" class="space-y-6 scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-800/80 pb-4">
+        <div>
+          <span class="text-xs font-mono font-semibold text-emerald-400 uppercase tracking-wider">01 // Capital &amp; Ownership Engine</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Executive KPI Hero &amp; Dual-Engine Wealth Tracker</h2>
+          <p class="text-sm text-slate-400 mt-1">
+            Converting linear USD QA/AI cashflow in Ife into zero-debt seed runway, startup advisory equity, and a $1B+ AI Governance SaaS.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-mono bg-slate-900/90 border border-slate-800 px-3.5 py-2 rounded-xl">
+          <span class="text-slate-400">Graduation Target:</span>
+          <span class="text-cyan-400 font-bold">June 28, 2028</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- CARD A: LIQUID USD RUNWAY & 60/30/10 SPLITTER (5 cols) -->
+        <div class="lg:col-span-5 bg-slate-900/70 border border-slate-800 rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-[11px] font-mono font-semibold text-emerald-400 uppercase">Seed Capital Vault</span>
+                <h3 class="text-lg font-bold text-white">Liquid USD Runway &amp; 60/30/10 Splitter</h3>
+              </div>
+              <div class="text-right font-mono">
+                <div id="runway-display" class="text-2xl font-extrabold text-emerald-400">$1,200</div>
+                <div class="text-[11px] text-slate-400">Target: $25k–$40k</div>
+              </div>
+            </div>
+
+            <!-- Progress Bar toward $25,000 floor & $40,000 stretch -->
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs font-mono">
+                <span class="text-slate-400">Progress to $25k Floor ($40k Stretch)</span>
+                <span id="runway-pct-label" class="text-emerald-400 font-semibold">4.8%</span>
+              </div>
+              <div class="w-full h-3 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+                <div id="runway-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 transition-all duration-500" style="width: 4.8%"></div>
+              </div>
+            </div>
+
+            <!-- Payout Logger & Live 60/30/10 Breakdown -->
+            <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-4 space-y-3">
+              <label for="payout-input" class="block text-xs font-mono text-slate-300">
+                Log New USD Payout (Auto-splits 60% Runway / 30% Ife Ops / 10% R&amp;D)
+              </label>
+              <div class="flex gap-2">
+                <div class="relative flex-1">
+                  <span class="absolute left-3 top-2.5 text-slate-500 font-mono text-sm">$</span>
+                  <input type="number" id="payout-input" min="1" step="10" value="500" oninput="previewPayoutSplit()"
+                         class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-7 pr-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-emerald-500" />
+                </div>
+                <button onclick="logUsdPayout()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition whitespace-nowrap">
+                  + Log Payout
+                </button>
+              </div>
+              <div class="grid grid-cols-3 gap-2 pt-1 text-center font-mono">
+                <div class="bg-slate-900/90 border border-emerald-500/25 rounded-lg p-2">
+                  <div class="text-[10px] text-emerald-400">60% Runway</div>
+                  <div id="split-60" class="text-xs font-bold text-white mt-0.5">+$300</div>
+                </div>
+                <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-2">
+                  <div class="text-[10px] text-cyan-400">30% Ife Living</div>
+                  <div id="split-30" class="text-xs font-bold text-white mt-0.5">$150</div>
+                </div>
+                <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-2">
+                  <div class="text-[10px] text-amber-400">10% R&amp;D/APIs</div>
+                  <div id="split-10" class="text-xs font-bold text-white mt-0.5">$50</div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-1 border-t border-slate-800/80 text-[11px] font-mono text-slate-400">
+                <span>Manual Runway Override ($):</span>
+                <input type="number" id="runway-manual-input" min="0" step="100" value="1200" onchange="setManualRunway(this.value)"
+                       class="w-28 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-right text-white focus:outline-none focus:border-emerald-500" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Realistic USD Earnings Reference Table -->
+          <div class="space-y-2">
+            <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Realistic USD Earnings &amp; Savings Benchmark</div>
+            <div class="overflow-x-auto rounded-xl border border-slate-800">
+              <table class="w-full text-left font-mono text-[11px]">
+                <thead class="bg-slate-950 text-slate-400 border-b border-slate-800">
+                  <tr>
+                    <th class="py-2 px-2.5">Timeline Stage</th>
+                    <th class="py-2 px-2.5">Gross/Mo</th>
+                    <th class="py-2 px-2.5 text-emerald-400">60% Saved</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/80 bg-slate-950/50 text-slate-300">
+                  <tr>
+                    <td class="py-2 px-2.5">M1–3 (Dec '26–Feb '27)</td>
+                    <td class="py-2 px-2.5">$600–$1,200</td>
+                    <td class="py-2 px-2.5 text-emerald-400">$360–$720</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-2.5">M4–9 (Mar–Aug '27)</td>
+                    <td class="py-2 px-2.5">$1,500–$2,500</td>
+                    <td class="py-2 px-2.5 text-emerald-400">$900–$1,500</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-2.5">M10–19 (Sep '27–Jun '28)</td>
+                    <td class="py-2 px-2.5">$3,000–$5,000</td>
+                    <td class="py-2 px-2.5 text-emerald-400">$1,800–$3,000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD B: ENGINE A (ADVISORY EQUITY) & ENGINE B (SAAS $1B ESTIMATOR) (4 cols) -->
+        <div class="lg:col-span-4 bg-slate-900/70 border border-slate-800 rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-5">
+          <!-- Engine A Summary -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono font-semibold text-amber-400 uppercase">Engine A // Startup Advisory Equity</span>
+              <a href="#equity-crm-section" class="text-[11px] font-mono text-amber-400 hover:underline">CRM &rarr;</a>
+            </div>
+            <div class="grid grid-cols-3 gap-2 font-mono">
+              <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
+                <div class="text-[10px] text-slate-400">Active Stakes</div>
+                <div id="kpi-active-stakes" class="text-lg font-extrabold text-white mt-0.5">2</div>
+              </div>
+              <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
+                <div class="text-[10px] text-slate-400">Total Equity</div>
+                <div id="kpi-total-equity" class="text-lg font-extrabold text-amber-400 mt-0.5">1.75%</div>
+              </div>
+              <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
+                <div class="text-[10px] text-slate-400">Retainers</div>
+                <div id="kpi-total-retainer" class="text-lg font-extrabold text-cyan-400 mt-0.5">$3.5k</div>
+              </div>
+            </div>
+          </div>
+
+          <hr class="border-slate-800" />
+
+          <!-- Engine B: Own AI Governance SaaS Valuation Estimator -->
+          <div class="space-y-4">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-mono font-semibold text-cyan-400 uppercase">Engine B // Own AI Governance SaaS</span>
+                <h3 class="text-base font-bold text-white">$1B+ Valuation Estimator</h3>
+              </div>
+              <span id="unicorn-badge" class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                $1B+ UNICORN
+              </span>
+            </div>
+
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 text-center">
+              <div class="text-[11px] font-mono text-slate-400 uppercase">Estimated Enterprise Valuation</div>
+              <div id="saas-valuation-display" class="text-3xl sm:text-4xl font-mono font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-300 mt-1">
+                $1.00B
+              </div>
+              <div id="saas-formula-sub" class="text-xs font-mono text-slate-400 mt-1">
+                $100M ARR &times; 10x AI Infra Multiple
+              </div>
+            </div>
+
+            <!-- Sliders -->
+            <div class="space-y-3 font-mono text-xs">
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-slate-300">Annual Recurring Revenue (ARR)</span>
+                  <span id="arr-slider-val" class="text-emerald-400 font-bold">$100M</span>
+                </div>
+                <input type="range" id="arr-slider" min="1" max="150" value="100" oninput="updateSaaSValuation()" class="w-full cursor-pointer" />
+                <div class="flex justify-between text-[10px] text-slate-500">
+                  <span>$1M Seed</span>
+                  <span>$50M Growth</span>
+                  <span>$100M+ Scale</span>
+                  <span>$150M</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-slate-300">SaaS Valuation Multiple</span>
+                  <span id="mult-slider-val" class="text-cyan-400 font-bold">10x</span>
+                </div>
+                <input type="range" id="mult-slider" min="5" max="15" value="10" oninput="updateSaaSValuation()" class="w-full cursor-pointer" />
+                <div class="flex justify-between text-[10px] text-slate-500">
+                  <span>5x Conservative</span>
+                  <span>10x Standard</span>
+                  <span>15x Hypergrowth</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD C: ACADEMIC & SCHOLARSHIP GATEWAY TRACKER (3 cols) -->
+        <div class="lg:col-span-3 bg-slate-900/70 border border-slate-800 rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div>
+              <span class="text-[11px] font-mono font-semibold text-purple-400 uppercase">2028 Global Launchpad</span>
+              <h3 class="text-lg font-bold text-white">Academic &amp; Scholarship Gateway</h3>
+            </div>
+
+            <!-- UoPeople CGPA Tracker -->
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono text-slate-400">UoPeople Current CGPA</span>
+                <input type="number" id="cgpa-input" min="0" max="4.0" step="0.01" value="2.81" onchange="updateCGPA(this.value)"
+                       class="w-20 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-right font-mono text-sm font-bold text-white focus:outline-none focus:border-purple-500" />
+              </div>
+              <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+                <div id="cgpa-bar" class="h-full bg-gradient-to-r from-purple-500 to-cyan-400 transition-all duration-300" style="width: 70.25%"></div>
+              </div>
+              <div class="grid grid-cols-2 gap-2 pt-1 font-mono text-[11px]">
+                <div class="bg-slate-900/90 rounded-lg p-2 border border-slate-800">
+                  <div class="text-slate-400">Oct '27 Window</div>
+                  <div class="text-amber-400 font-bold">3.20 Target</div>
+                </div>
+                <div class="bg-slate-900/90 rounded-lg p-2 border border-slate-800">
+                  <div class="text-slate-400">Jun '28 Grad</div>
+                  <div class="text-emerald-400 font-bold">3.31 Target</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Scholarship Gateway Toggle -->
+            <div class="space-y-2">
+              <div class="text-xs font-mono text-slate-400">Primary 2028 Relocation Track:</div>
+              <div class="grid grid-cols-1 gap-2">
+                <button id="btn-gateway-us" onclick="selectGateway('US_PHD')"
+                        class="text-left p-3 rounded-xl border border-cyan-500/60 bg-cyan-500/15 transition">
+                  <div class="text-xs font-bold text-white">US Direct CS PhD</div>
+                  <div class="text-[11px] text-cyan-300 font-mono mt-0.5">Highest $1B Ceiling &amp; VC Access</div>
+                </button>
+                <button id="btn-gateway-gulf" onclick="selectGateway('GULF_T1')"
+                        class="text-left p-3 rounded-xl border border-slate-800 bg-slate-950 hover:border-slate-700 transition">
+                  <div class="text-xs font-bold text-white">Gulf Tier 1: MBZUAI / KAUST</div>
+                  <div class="text-[11px] text-slate-400 font-mono mt-0.5">Tax-Free Stipend &amp; Sovereign AI Funds</div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="gateway-strategy-note" class="bg-slate-950/90 border border-slate-800 rounded-xl p-3 text-xs text-slate-300 leading-relaxed">
+            <strong class="text-cyan-400 font-mono">US CS PhD Strategy:</strong> 5+ years visa stability, top AI lab credibility, and direct proximity to Bay Area/NYC VCs writing $1M–$5M pre-seed checks.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTEGRATED 8-PHASE MASTER ROADMAP (2026 – 2034+) -->
+    <section id="roadmap-section" class="space-y-6 scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-800/80 pb-4">
+        <div>
+          <span class="text-xs font-mono font-semibold text-cyan-400 uppercase tracking-wider">02 // Synchronized Execution Timeline</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Integrated 8-Phase Master Roadmap (2026 – 2034+)</h2>
+          <p class="text-sm text-slate-400 mt-1">
+            Fusing your 500-day QA-to-AI Launchpad and 77-day graduation buffer with post-2028 enterprise SaaS compounding.
+          </p>
+        </div>
+
+        <!-- Stage Filter Buttons -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterRoadmap('ALL')" id="rm-filter-ALL" class="px-3 py-1.5 rounded-xl bg-cyan-600 text-white text-xs font-mono font-semibold transition">
+            All Stages (9)
+          </button>
+          <button onclick="filterRoadmap('LAUNCHPAD')" id="rm-filter-LAUNCHPAD" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white text-xs font-mono transition">
+            2026–2028 Launchpad
+          </button>
+          <button onclick="filterRoadmap('VENTURE')" id="rm-filter-VENTURE" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white text-xs font-mono transition">
+            2028–2034+ $1B Scale
+          </button>
+        </div>
+      </div>
+
+      <div id="roadmap-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- 4. 19 NIGERIAN & GLOBAL STARTUP DIRECTORIES WITH CATEGORY FILTERS -->
+    <section id="directories-section" class="space-y-6 scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-800/80 pb-4">
+        <div>
+          <span class="text-xs font-mono font-semibold text-emerald-400 uppercase tracking-wider">03 // Deal Flow &amp; Sourcing Radar</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">19 Nigerian &amp; Global Startup Directories</h2>
+          <p class="text-sm text-slate-400 mt-1">
+            Source newly funded AI, FinTech, and B2B SaaS startups (1–25 employees) in Nigeria and worldwide for retainers &amp; advisor equity.
+          </p>
+        </div>
+        <span id="dir-count-pill" class="text-xs font-mono px-3 py-1.5 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 self-start md:self-auto">
+          Showing 19 of 19 Platforms
+        </span>
+      </div>
+
+      <!-- Working Category Filter Tabs with Live Counts -->
+      <div class="flex flex-wrap gap-2">
+        <button onclick="setDirectoryFilter('all')" id="dir-tab-all" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-mono font-semibold transition">
+          All (19)
+        </button>
+        <button onclick="setDirectoryFilter('ai')" id="dir-tab-ai" class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white text-xs font-mono transition">
+          AI Startups (<span id="count-ai">0</span>)
+        </button>
+        <button onclick="setDirectoryFilter('fintech')" id="dir-tab-fintech" class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white text-xs font-mono transition">
+          FinTech &amp; SaaS (Non-AI) (<span id="count-fintech">0</span>)
+        </button>
+        <button onclick="setDirectoryFilter('nigeria')" id="dir-tab-nigeria" class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white text-xs font-mono transition">
+          Nigeria Ecosystem (<span id="count-nigeria">0</span>)
+        </button>
+        <button onclick="setDirectoryFilter('remote')" id="dir-tab-remote" class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white text-xs font-mono transition">
+          Remote USD &amp; Equity (<span id="count-remote">0</span>)
+        </button>
+      </div>
+
+      <!-- Directories Card Grid -->
+      <div id="directories-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- 5. VERTICAL-AWARE TARGET STARTUP EQUITY CRM & TROJAN HORSE COLD PITCH GENERATOR -->
+    <section id="equity-crm-section" class="space-y-6 scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-800/80 pb-4">
+        <div>
+          <span class="text-xs font-mono font-semibold text-amber-400 uppercase tracking-wider">04 // Engine A Pipeline &amp; Outreach Weapon</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Target Startup Equity CRM &amp; Trojan Horse Pitch Generator</h2>
+          <p class="text-sm text-slate-400 mt-1">
+            Run a 15-minute diagnostic on a startup’s live product, log the finding, and send a tailored Cash + Advisor Equity pitch.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+        <!-- LEFT: STARTUP CRM FORM & TABLE (7 cols) -->
+        <div class="xl:col-span-7 space-y-4">
+          <form onsubmit="addStartupDeal(event)" class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-white">+ Add Target Startup to Equity Pipeline</h3>
+              <span class="text-[11px] font-mono text-slate-400">Persists to localStorage</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-[11px] font-mono text-slate-400 mb-1">Company Name</label>
+                <input type="text" id="crm-company" required placeholder="e.g. NovaPay NG"
+                       class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-600 focus:outline-none focus:border-amber-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-mono text-slate-400 mb-1">Vertical</label>
+                <select id="crm-vertical" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-500">
+                  <option value="AI / LLM">AI / LLM</option>
+                  <option value="FinTech / Payments">FinTech / Payments</option>
+                  <option value="B2B SaaS">B2B SaaS</option>
+                  <option value="HealthTech / E-Com">HealthTech / E-Com</option>
+                  <option value="Nigeria Ecosystem">Nigeria Ecosystem</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-mono text-slate-400 mb-1">Funding Stage</label>
+                <select id="crm-stage" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-500">
+                  <option value="Pre-Seed">Pre-Seed</option>
+                  <option value="Seed" selected>Seed</option>
+                  <option value="Series A">Series A</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div>
+                <label class="block text-[11px] font-mono text-slate-400 mb-1">Monthly Retainer ($)</label>
+                <input type="number" id="crm-retainer" min="0" step="100" value="1500" required
+                       class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs sm:text-sm font-mono text-white focus:outline-none focus:border-amber-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-mono text-slate-400 mb-1">Equity Stake (%)</label>
+                <input type="number" id="crm-equity" min="0" max="15" step="0.05" value="0.75" required
+                       class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs sm:text-sm font-mono text-white focus:outline-none focus:border-amber-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-mono text-slate-400 mb-1">Deal Status</label>
+                <select id="crm-status" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-500">
+                  <option value="Diagnostic Sent">Diagnostic Sent</option>
+                  <option value="In Talks">In Talks</option>
+                  <option value="Active Equity">Active Equity</option>
+                </select>
+              </div>
+              <div class="flex items-end">
+                <button type="submit" class="w-full py-2 px-4 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs sm:text-sm font-semibold transition">
+                  Add Deal
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-mono text-slate-400 mb-1">15-Min Diagnostic Bug / Vulnerability Found (Optional)</label>
+              <input type="text" id="crm-bug" placeholder="e.g. Duplicate webhook retry double-credits wallet balance under k6 spike load"
+                     class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-600 focus:outline-none focus:border-amber-500" />
+            </div>
+          </form>
+
+          <!-- Startup CRM Table -->
+          <div class="bg-slate-900/70 border border-slate-800 rounded-2xl overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-950 border-b border-slate-800 text-[11px] font-mono text-slate-400 uppercase">
+                    <th class="py-3 px-4">Company &amp; Vertical</th>
+                    <th class="py-3 px-3">Stage</th>
+                    <th class="py-3 px-3">Terms</th>
+                    <th class="py-3 px-3">Status</th>
+                    <th class="py-3 px-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="crm-table-body" class="divide-y divide-slate-800/80 text-xs sm:text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: VERTICAL-TAILORED TROJAN HORSE PITCH GENERATOR (5 cols) -->
+        <div class="xl:col-span-5 bg-slate-900/70 border border-amber-500/35 rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-[11px] font-mono font-bold text-amber-400 uppercase">Cold Outreach Generator</span>
+                <h3 class="text-lg font-bold text-white">Trojan Horse Pitch Builder</h3>
+              </div>
+              <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                LinkedIn / X DM
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-mono text-slate-400 mb-1">Target Company Name</label>
+                <input type="text" id="pitch-company-input" value="AgentFlow AI" oninput="generateTrojanPitch()"
+                       class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-mono text-slate-400 mb-1">Vertical Stack Angle</label>
+                <select id="pitch-vertical-select" onchange="generateTrojanPitch()"
+                        class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-500">
+                  <option value="AI / LLM">AI / LLM (Promptfoo &amp; OWASP LLM)</option>
+                  <option value="FinTech / Payments">FinTech / Payments (k6 &amp; PostgreSQL ACID)</option>
+                  <option value="B2B SaaS">B2B SaaS (Playwright + TS CI/CD)</option>
+                  <option value="HealthTech / E-Com">HealthTech / E-Com (Security &amp; E2E)</option>
+                  <option value="Nigeria Ecosystem">Nigeria Ecosystem (API &amp; Load Resilience)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-mono text-slate-400 mb-1">Specific Bug / Vulnerability Found</label>
+              <input type="text" id="pitch-bug-input" value="unvalidated multi-turn tool calls leaking system prompt context and triggering duplicate database writes" oninput="generateTrojanPitch()"
+                     class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-500" />
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-mono text-slate-400 mb-1">Generated Outreach Message</label>
+              <textarea id="pitch-textarea" rows="8" readonly
+                        class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs font-mono text-slate-200 leading-relaxed focus:outline-none"></textarea>
+            </div>
+          </div>
+
+          <button onclick="copyTrojanPitch()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-slate-950 font-bold text-xs sm:text-sm transition shadow-lg shadow-amber-500/10 flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Copy Pitch to Clipboard</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. AI & ENTERPRISE PAIN-POINT LOG + 78-WEEK BUILD-IN-PUBLIC & VENTURE CHECKLIST -->
+    <section id="pain-streak-section" class="space-y-6 scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-800/80 pb-4">
+        <div>
+          <span class="text-xs font-mono font-semibold text-cyan-400 uppercase tracking-wider">05 // Product Wedge Discovery &amp; Discipline</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">AI &amp; Enterprise Pain-Point Log + 78-Week Streak</h2>
+          <p class="text-sm text-slate-400 mt-1">
+            Every repetitive bug you catch during crowdtesting, AI evals, or startup audits is raw market research for your $1B SaaS.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- LEFT: AI & ENTERPRISE PAIN-POINT LOG (7 cols) -->
+        <div class="lg:col-span-7 bg-slate-900/70 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-bold text-white">Enterprise Failure &amp; Hallucination Log</h3>
+              <p class="text-xs text-slate-400">Target: 25+ real production failures documented before Phase 5</p>
+            </div>
+            <span id="pain-count-badge" class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+              3 / 25 Logged
+            </span>
+          </div>
+
+          <!-- Add Pain Point Form -->
+          <form onsubmit="addPainPoint(event)" class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-mono text-slate-400 mb-1">Vertical / Platform</label>
+                <input type="text" id="pain-platform" required placeholder="e.g. LLM Agent / Outlier Eval"
+                       class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-mono text-slate-400 mb-1">Estimated Business Cost / Risk</label>
+                <input type="text" id="pain-cost" required placeholder="e.g. $50k+ compliance fine / churn"
+                       class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500" />
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="text" id="pain-desc" required placeholder="Describe failure mode & why existing QA missed it..."
+                     class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500" />
+              <button type="submit" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs sm:text-sm font-semibold transition whitespace-nowrap">
+                + Log Pain Point
+              </button>
+            </div>
+          </form>
+
+          <!-- Pain Points List -->
+          <div id="pain-list" class="space-y-2.5 max-h-96 overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- RIGHT: 78-WEEK FRIDAY STREAK & VENTURE INFRASTRUCTURE CHECKLIST (5 cols) -->
+        <div class="lg:col-span-5 space-y-6">
+          <!-- 78-Week Friday Build-in-Public Counter -->
+          <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-[11px] font-mono font-semibold text-emerald-400 uppercase">Public Proof Engine</span>
+                <h3 class="text-base font-bold text-white">78-Week Friday Build-in-Public Streak</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Post 1 bug, security flaw, or LLM eval metric every Friday on X &amp; LinkedIn.</p>
+              </div>
+              <div class="flex items-center gap-2 font-mono">
+                <button onclick="adjustStreak(-1)" class="w-8 h-8 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-700 text-slate-300 font-bold transition">-1</button>
+                <div id="streak-display" class="px-3 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-extrabold text-base">
+                  2 / 78
+                </div>
+                <button onclick="adjustStreak(1)" class="w-8 h-8 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition">+1</button>
+              </div>
+            </div>
+            <div class="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+              <div id="streak-bar" class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 transition-all duration-300" style="width: 2.56%"></div>
+            </div>
+          </div>
+
+          <!-- Venture Infrastructure Checklist -->
+          <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-[11px] font-mono font-semibold text-purple-400 uppercase">Founder Readiness</span>
+                <h3 class="text-base font-bold text-white">Venture Infrastructure Checklist</h3>
+              </div>
+              <span id="checklist-progress-badge" class="text-xs font-mono text-purple-300 bg-purple-500/15 border border-purple-500/30 px-2.5 py-1 rounded-full">
+                2 / 7 Done
+              </span>
+            </div>
+            <div id="venture-checklist" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-800/80 bg-slate-950/80 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-400">
+      <div>$1B Venture Watchlist &amp; Execution Command Center // All data saved locally in your browser.</div>
+      <div class="flex items-center gap-4">
+        <a href="https://as-sakhowy.github.io/countdown/" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">Countdown &nearr;</a>
+        <a href="https://as-sakhowy.github.io/QA-AI-LUNCHPAD/" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline">QA-AI Launchpad &nearr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- APPLICATION LOGIC (VANILLA JS + LOCALSTORAGE) -->
+  <script>
+    const STORAGE_KEY = 'one_billion_venture_command_center_v1';
+
+    // Static Reference Data: 8-Phase Master Roadmap (9 cards including 77-day buffer)
+    const ROADMAP_PHASES = [
+      {
+        id: 'p1',
+        group: 'LAUNCHPAD',
+        badge: 'PHASE 1 // NOW – MAR 9, 2027',
+        title: 'JS → TS Transition & USD Cashflow Engine',
+        launchpad: 'Complete Playwright JS→TS transition; activate 5+ USD earning platforms; maintain 3.56+ term GPA.',
+        venture: 'Set up USD reserve accounts (Grey/Geegpay/Payoneer), enforce 60% runway rule, and start AI/Enterprise Pain-Point Log.'
+      },
+      {
+        id: 'p2',
+        group: 'LAUNCHPAD',
+        badge: 'PHASE 2 // MAR 9 – JUN 17, 2027',
+        title: 'Grafana k6 Performance & Core Engine v0.1',
+        launchpad: 'Master Grafana k6 load & latency testing; push UoPeople CGPA toward 3.10+.',
+        venture: 'Build reusable TypeScript + k6 benchmarking module measuring LLM token throughput & API p99 latency under spike load.'
+      },
+      {
+        id: 'p3',
+        group: 'LAUNCHPAD',
+        badge: 'PHASE 3 // JUN 17 – SEP 25, 2027',
+        title: 'PostgreSQL ACID Integrity & 3.20 CGPA Gate',
+        launchpad: 'Master PostgreSQL/Prisma ACID state assertions inside Playwright hooks; hit ~84 credits & 3.20 CGPA.',
+        venture: 'Build Core Engine v0.2 automated state-verification hooks detecting agent database corruption & webhook race conditions.'
+      },
+      {
+        id: 'p4',
+        group: 'LAUNCHPAD',
+        badge: 'PHASE 4 // SEP 25, 2027 – JAN 3, 2028',
+        title: 'OWASP Security Scanner & Scholarship Apps',
+        launchpad: 'Submit Tier 1 Gulf (MBZUAI/KAUST) & Tier 2 US CS PhD apps starting Oct 1, 2027; automate OWASP API & JWT scans.',
+        venture: 'Release open-source OWASP LLM & Prompt-Injection Scanner on GitHub; build developer distribution via X & LinkedIn.'
+      },
+      {
+        id: 'p5',
+        group: 'LAUNCHPAD',
+        badge: 'PHASE 5 // JAN 3 – APR 12, 2028',
+        title: 'LLM Evals Suite & First Paying Beta Pilots',
+        launchpad: 'Complete Promptfoo & LangChain.js hallucination/RAG evaluation suite; finish all 500 days 77 days before graduation.',
+        venture: 'Convert open-source GitHub users into 3–5 paying beta pilots ($500–$2,000/mo) + close 1–2 Cash + Advisor Equity deals.'
+      },
+      {
+        id: 'buf',
+        group: 'LAUNCHPAD',
+        badge: 'BUFFER // APR 12 – JUN 28, 2028',
+        title: '77-Day Pre-Grad Sprint & Delaware C-Corp',
+        launchpad: 'Finish final UoPeople exams; confer B.Sc. Computer Science (3.31 target CGPA); finalize Fall 2028 visa & relocation.',
+        venture: 'Incorporate Delaware C-Corp via Stripe Atlas (~$500) using saved USD runway; prepare pitch deck for accelerators/VCs.'
+      },
+      {
+        id: 'p6',
+        group: 'VENTURE',
+        badge: 'PHASE 6 // JUL 2028 – JUN 2029',
+        title: 'Grad School Beachhead & Governance Cloud',
+        launchpad: 'Relocate via US CS PhD (VC access) or MBZUAI/KAUST (saving $1.5k–$2.5k/mo tax-free stipend).',
+        venture: 'Launch hosted Enterprise AI Governance & Reliability Cloud; scale to $25k–$50k MRR with 75%–100% founder equity.'
+      },
+      {
+        id: 'p7',
+        group: 'VENTURE',
+        badge: 'PHASE 7 // JUL 2029 – 2031',
+        title: 'Full-Time CEO & Regulated Enterprise Scale',
+        launchpad: 'Transition full-time to CEO upon hitting $50k+ MRR or closing $3M+ Seed round.',
+        venture: 'Close $100k–$500k/yr contracts in FinTech, Healthcare & Defense; hit $10M–$15M ARR and raise $15M–$25M Series A ($100M+ val).'
+      },
+      {
+        id: 'p8',
+        group: 'VENTURE',
+        badge: 'PHASE 8 // 2031 – 2034+',
+        title: 'Category Dominance & $1B+ Valuation',
+        launchpad: 'Become the mandatory compliance & reliability layer required before enterprises deploy autonomous AI agents.',
+        venture: 'Scale past $100M+ ARR at a 10x–15x AI infrastructure multiple = $1.0B–$1.5B+ enterprise valuation.'
+      }
+    ];
+
+    // Static Reference Data: 19 Nigerian & Global Startup Directories
+    const STARTUP_DIRECTORIES = [
+      {
+        id: 1,
+        name: 'Wellfound (AngelList Talent)',
+        badge: 'Remote + Equity Board',
+        categories: ['ai', 'fintech', 'remote'],
+        tags: ['AI', 'FinTech', 'SaaS', 'Equity Upfront'],
+        tip: 'Filter by Remote, Seed/Series A, and 1–50 employees to view upfront USD salary and equity ranges.',
+        url: 'https://wellfound.com/jobs'
+      },
+      {
+        id: 2,
+        name: 'YC Work at a Startup',
+        badge: 'Y Combinator Founders',
+        categories: ['ai', 'fintech', 'remote'],
+        tags: ['AI', 'FinTech', 'B2B SaaS', 'Global'],
+        tip: 'Connect directly with recent YC batch founders hiring founding and early QA/SDET engineers globally.',
+        url: 'https://www.workatastartup.com/'
+      },
+      {
+        id: 3,
+        name: 'TrueUp Early-Stage Remote',
+        badge: 'Curated High-Growth',
+        categories: ['ai', 'remote'],
+        tags: ['AI Infra', 'LLM Evals', 'Remote'],
+        tip: 'Tracks fast-growing early-stage AI evaluation and agent infrastructure startups hiring remotely.',
+        url: 'https://www.trueup.io/jobs'
+      },
+      {
+        id: 4,
+        name: 'TopStartups.io',
+        badge: 'VC Funding Tracker',
+        categories: ['ai', 'fintech', 'remote'],
+        tags: ['Sequoia', 'a16z', 'YC', 'Seed Filter'],
+        tip: 'Updated daily with newly funded startups; filter strictly by Seed round and Remote HQ for cold pitching.',
+        url: 'https://topstartups.io/'
+      },
+      {
+        id: 5,
+        name: 'Startups.gallery',
+        badge: 'Seed & Series A Directory',
+        categories: ['ai', 'remote'],
+        tags: ['AI Safety', 'DevTools', 'Remote'],
+        tip: 'Spot Seed AI infrastructure and safety teams the week they raise and pitch a 15-minute reliability audit.',
+        url: 'https://startups.gallery/'
+      },
+      {
+        id: 6,
+        name: 'Raising.fi AI Startups',
+        badge: 'Live AI Rounds Feed',
+        categories: ['ai'],
+        tags: ['Pre-Seed', 'Seed', 'Investor Intel'],
+        tip: 'Tracks newly closed Pre-Seed and Seed AI rounds globally alongside investor names and company websites.',
+        url: 'https://raising.fi/ai-startups'
+      },
+      {
+        id: 7,
+        name: 'Seedtable AI Rankings',
+        badge: '12,000+ Ranked Startups',
+        categories: ['ai'],
+        tags: ['Traction Rank', 'Founder Profiles'],
+        tip: 'Identify high-traction funded AI startups and locate CTO/CEO decision-makers for direct outreach.',
+        url: 'https://www.seedtable.com/'
+      },
+      {
+        id: 8,
+        name: 'Product Hunt (Daily Launches)',
+        badge: 'Daily Launch Feed',
+        categories: ['ai', 'fintech'],
+        tags: ['Live Demos', 'Launch Day Bugs'],
+        tip: 'Test live product demos on launch day and DM founders a 3-bullet bug/hallucination video for an advisory deal.',
+        url: 'https://www.producthunt.com/'
+      },
+      {
+        id: 9,
+        name: 'StartupMapHub (Nigeria AI)',
+        badge: 'Nigeria AI Ecosystem',
+        categories: ['ai', 'nigeria'],
+        tags: ['Nigeria', 'AI Grants', 'Accelerators'],
+        tip: 'Track emerging Nigerian AI startups, innovation grants, and regional accelerators.',
+        url: 'https://www.startupmaphub.com/funding/ai/nigeria'
+      },
+      {
+        id: 10,
+        name: 'IMÒ Talent',
+        badge: 'Nigerian Remote Talent',
+        categories: ['ai', 'nigeria', 'remote'],
+        tags: ['Nigeria', 'Pre-Vetted', 'USD Remote'],
+        tip: 'Connects international remote-first tech startups with pre-vetted Nigerian engineers.',
+        url: 'https://imotalent.app/'
+      },
+      {
+        id: 11,
+        name: 'StartupList Africa — Nigeria',
+        badge: '3,400+ Nigerian Startups',
+        categories: ['fintech', 'nigeria'],
+        tags: ['FinTech', 'AgriTech', 'HealthTech', 'Nigeria'],
+        tip: 'Monitor the "Latest rounds" feed to pitch Lagos/Abuja FinTechs right after they close Pre-Seed/Seed funding.',
+        url: 'https://startuplist.africa/countries/nigeria'
+      },
+      {
+        id: 12,
+        name: 'TechNaija Startup Directory',
+        badge: 'Nigerian Sector Index',
+        categories: ['fintech', 'nigeria'],
+        tags: ['Finance', 'Commerce', 'EdTech', 'Nigeria'],
+        tip: 'Browse categorized early- and growth-stage Nigerian startups needing payment & checkout QA automation.',
+        url: 'https://technaija.com/startup'
+      },
+      {
+        id: 13,
+        name: 'Dealroom Nigeria',
+        badge: 'Funded Nigerian Startups',
+        categories: ['fintech', 'nigeria'],
+        tags: ['Lagos / Abuja', 'Traction & Funding'],
+        tip: 'Ranks funded Nigerian startups by sector and investor backing—ideal for pitching FinTech QA & k6 audits.',
+        url: 'https://dealroom.co/lists/startups-nigeria'
+      },
+      {
+        id: 14,
+        name: 'Jobberman Tech Nigeria',
+        badge: 'Nigerian Tech Roles',
+        categories: ['fintech', 'nigeria'],
+        tags: ['Nigeria', 'Series A+ FinTech', 'QA'],
+        tip: 'Best for established Nigerian tech companies and funded FinTechs hiring QA Engineers locally or hybrid.',
+        url: 'https://www.jobberman.com/'
+      },
+      {
+        id: 15,
+        name: 'JabariJobs (Africa Remote USD)',
+        badge: 'Africa-Friendly Remote',
+        categories: ['nigeria', 'remote'],
+        tags: ['Nigeria Friendly', 'Verified USD'],
+        tip: 'Curates verified international USD-paying remote roles open to Nigerian & African engineers.',
+        url: 'https://jabarijobs.com/'
+      },
+      {
+        id: 16,
+        name: 'We Work Remotely',
+        badge: 'Global Remote Board',
+        categories: ['fintech', 'remote'],
+        tags: ['Worldwide QA', 'SDET', 'SaaS'],
+        tip: 'Filter "Worldwide" QA & SDET roles at established remote-first B2B SaaS and FinTech companies.',
+        url: 'https://weworkremotely.com/'
+      },
+      {
+        id: 17,
+        name: 'Remote OK',
+        badge: 'Async Global Contracts',
+        categories: ['fintech', 'remote'],
+        tags: ['Worldwide', 'QA Automation', 'USD'],
+        tip: 'Filter "Worldwide" QA and Playwright automation roles across global software engineering teams.',
+        url: 'https://remoteok.com/'
+      },
+      {
+        id: 18,
+        name: 'Crunchbase / Dealroom Global',
+        badge: '90-Day Seed Round Intel',
+        categories: ['ai', 'fintech'],
+        tags: ['FinTech', 'HealthTech', 'B2B SaaS'],
+        tip: 'Filter globally for companies that closed $1M–$5M Seed rounds in the last 90 days and pitch their CTO directly.',
+        url: 'https://www.crunchbase.com/'
+      },
+      {
+        id: 19,
+        name: 'Upwork & Toptal (QA/SDET Retainers)',
+        badge: '$30–$70/hr USD Retainers',
+        categories: ['fintech', 'remote'],
+        tags: ['Playwright', 'TypeScript', 'k6'],
+        tip: 'Land $30–$70/hr hourly QA automation retainers with US/EU startups once your TypeScript + k6 repos are live.',
+        url: 'https://www.upwork.com/'
+      }
+    ];
+
+    const DEFAULT_STATE = {
+      runwayUSD: 1200,
+      arrM: 100,
+      multiple: 10,
+      cgpa: 2.81,
+      gateway: 'US_PHD',
+      roadmapFilter: 'ALL',
+      dirFilter: 'all',
+      streakWeeks: 2,
+      startups: [
+        {
+          id: 'st_1',
+          company: 'AgentFlow AI',
+          vertical: 'AI / LLM',
+          stage: 'Seed',
+          retainer: 2000,
+          equity: 1.0,
+          status: 'Active Equity',
+          bug: 'Unvalidated multi-turn tool calls leaking system prompt context and triggering duplicate database writes'
+        },
+        {
+          id: 'st_2',
+          company: 'PayRail Africa',
+          vertical: 'FinTech / Payments',
+          stage: 'Seed',
+          retainer: 1500,
+          equity: 0.75,
+          status: 'Diagnostic Sent',
+          bug: 'Duplicate webhook retry race condition double-credits wallet balance under 50-VU k6 spike load'
+        }
+      ],
+      painPoints: [
+        {
+          id: 'pp_1',
+          platform: 'LLM Agent / Outlier Eval',
+          cost: '$100k+ enterprise trust & data-leak risk',
+          desc: 'Multi-step RAG agent fabricates SQL filter criteria when user prompt contains nested negations; standard unit tests pass.'
+        },
+        {
+          id: 'pp_2',
+          platform: 'FinTech Payment Webhook',
+          cost: '$25k+/mo double-credit reconciliation loss',
+          desc: 'Concurrent provider callbacks bypass idempotency check when PostgreSQL isolation level defaults to Read Committed.'
+        },
+        {
+          id: 'pp_3',
+          platform: 'B2B SaaS Checkout API',
+          cost: '14% checkout drop-off during traffic spikes',
+          desc: 'Unindexed session lookup causes p99 latency to jump from 180ms to 4.8s at 150 concurrent requests.'
+        }
+      ],
+      checklist: [
+        { id: 'chk_1', text: 'Open USD Treasury Account (Grey / Geegpay / Payoneer)', done: true },
+        { id: 'chk_2', text: 'Enforce 60/30/10 Capital Rule on every USD payout', done: true },
+        { id: 'chk_3', text: 'Claim GitHub Student Developer Pack ($0 cloud/Copilot R&D)', done: false },
+        { id: 'chk_4', text: 'Log 25+ Real AI & Enterprise Production Pain Points', done: false },
+        { id: 'chk_5', text: 'Release Open-Source OWASP LLM & Reliability Scanner (Phase 4)', done: false },
+        { id: 'chk_6', text: 'Close 1–2 Cash + Advisor Equity (0.5%–1.5%) Startup Deals', done: false },
+        { id: 'chk_7', text: 'Incorporate Delaware C-Corp via Stripe Atlas (~$500 in Q2 2028)', done: false }
+      ]
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+          ...parsed,
+          startups: Array.isArray(parsed.startups) ? parsed.startups : DEFAULT_STATE.startups,
+          painPoints: Array.isArray(parsed.painPoints) ? parsed.painPoints : DEFAULT_STATE.painPoints,
+          checklist: Array.isArray(parsed.checklist) ? parsed.checklist : DEFAULT_STATE.checklist
+        };
+      } catch (err) {
+        console.error('Error loading localStorage state:', err);
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState(silent = false) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        if (!silent) showToast('Saved to localStorage');
+      } catch (err) {
+        console.error('Error saving state:', err);
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      const msgEl = document.getElementById('toast-msg');
+      msgEl.textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 2400);
+    }
+
+    // =========================================================================
+    // 1. JSON EXPORT / IMPORT BACKUP
+    // =========================================================================
+    function exportBackupJSON() {
+      const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(state, null, 2));
+      const a = document.createElement('a');
+      a.setAttribute('href', dataStr);
+      a.setAttribute('download', `1b-venture-watchlist-backup-${new Date().toISOString().slice(0, 10)}.json`);
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast('Exported JSON backup');
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...imported };
+          saveState(true);
+          renderAll();
+          showToast('Imported JSON backup successfully');
+        } catch (err) {
+          showToast('Invalid JSON backup file');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    // =========================================================================
+    // 2. WEALTH, RUNWAY, SAAS VALUATION & ACADEMIC GATEWAY
+    // =========================================================================
+    function previewPayoutSplit() {
+      const amt = Math.max(0, Number(document.getElementById('payout-input').value) || 0);
+      document.getElementById('split-60').textContent = `+$${Math.round(amt * 0.6).toLocaleString()}`;
+      document.getElementById('split-30').textContent = `$${Math.round(amt * 0.3).toLocaleString()}`;
+      document.getElementById('split-10').textContent = `$${Math.round(amt * 0.1).toLocaleString()}`;
+    }
+
+    function logUsdPayout() {
+      const amt = Math.max(0, Number(document.getElementById('payout-input').value) || 0);
+      if (amt <= 0) return;
+      const savedCut = Math.round(amt * 0.6);
+      state.runwayUSD = (Number(state.runwayUSD) || 0) + savedCut;
+      saveState(true);
+      renderWealthHero();
+      showToast(`Logged $${amt.toLocaleString()} payout (+$${savedCut.toLocaleString()} added to Runway)`);
+    }
+
+    function setManualRunway(val) {
+      state.runwayUSD = Math.max(0, Number(val) || 0);
+      saveState();
+      renderWealthHero();
+    }
+
+    function updateSaaSValuation() {
+      state.arrM = Number(document.getElementById('arr-slider').value) || 100;
+      state.multiple = Number(document.getElementById('mult-slider').value) || 10;
+      saveState(true);
+      renderSaaSEstimator();
+    }
+
+    function renderSaaSEstimator() {
+      document.getElementById('arr-slider').value = state.arrM;
+      document.getElementById('mult-slider').value = state.multiple;
+      document.getElementById('arr-slider-val').textContent = `$${state.arrM}M`;
+      document.getElementById('mult-slider-val').textContent = `${state.multiple}x`;
+
+      const valMillions = state.arrM * state.multiple;
+      const valDisplay = document.getElementById('saas-valuation-display');
+      const badge = document.getElementById('unicorn-badge');
+
+      if (valMillions >= 1000) {
+        valDisplay.textContent = `$${(valMillions / 1000).toFixed(2)}B`;
+        badge.className = 'px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+        badge.textContent = '$1B+ UNICORN';
+      } else {
+        valDisplay.textContent = `$${valMillions}M`;
+        badge.className = 'px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30';
+        badge.textContent = 'SCALING TO $1B';
+      }
+      document.getElementById('saas-formula-sub').textContent = `$${state.arrM}M ARR × ${state.multiple}x AI Infra Multiple`;
+    }
+
+    function updateCGPA(val) {
+      const clamped = Math.min(4.0, Math.max(0, Number(val) || 0));
+      state.cgpa = Number(clamped.toFixed(2));
+      saveState();
+      renderAcademicGateway();
+    }
+
+    function selectGateway(gw) {
+      state.gateway = gw;
+      saveState();
+      renderAcademicGateway();
+    }
+
+    function renderAcademicGateway() {
+      document.getElementById('cgpa-input').value = state.cgpa.toFixed(2);
+      const pct = Math.min(100, (state.cgpa / 4.0) * 100);
+      document.getElementById('cgpa-bar').style.width = `${pct}%`;
+
+      const usBtn = document.getElementById('btn-gateway-us');
+      const gulfBtn = document.getElementById('btn-gateway-gulf');
+      const note = document.getElementById('gateway-strategy-note');
+
+      if (state.gateway === 'US_PHD') {
+        usBtn.className = 'text-left p-3 rounded-xl border border-cyan-500/60 bg-cyan-500/15 transition';
+        gulfBtn.className = 'text-left p-3 rounded-xl border border-slate-800 bg-slate-950 hover:border-slate-700 transition';
+        note.innerHTML = '<strong class="text-cyan-400 font-mono">US CS PhD Strategy:</strong> 5+ years visa stability, top AI lab credibility, and direct proximity to Bay Area/NYC VCs writing $1M–$5M pre-seed checks.';
+      } else {
+        gulfBtn.className = 'text-left p-3 rounded-xl border border-emerald-500/60 bg-emerald-500/15 transition';
+        usBtn.className = 'text-left p-3 rounded-xl border border-slate-800 bg-slate-950 hover:border-slate-700 transition';
+        note.innerHTML = '<strong class="text-emerald-400 font-mono">Gulf Tier 1 Strategy:</strong> Bank $1,500–$2,500/mo from tax-free MBZUAI/KAUST stipends while pitching sovereign AI funds (G42, MGX, PIF) & regional enterprises.';
+      }
+    }
+
+    function renderWealthHero() {
+      const runway = Number(state.runwayUSD) || 0;
+      document.getElementById('runway-display').textContent = `$${runway.toLocaleString()}`;
+      document.getElementById('runway-manual-input').value = runway;
+
+      // Progress toward $25,000 floor (capped at 100% bar width, shows exact %)
+      const pctFloor = ((runway / 25000) * 100).toFixed(1);
+      document.getElementById('runway-pct-label').textContent = `${pctFloor}% of $25k`;
+      document.getElementById('runway-progress-bar').style.width = `${Math.min(100, Number(pctFloor))}%`;
+
+      // Sync Engine A KPIs from CRM
+      const activeDeals = state.startups.filter(s => s.status === 'Active Equity');
+      const totalEquity = state.startups.reduce((acc, s) => acc + (Number(s.equity) || 0), 0);
+      const totalRetainer = state.startups.reduce((acc, s) => acc + (Number(s.retainer) || 0), 0);
+
+      document.getElementById('kpi-active-stakes').textContent = `${activeDeals.length} (${state.startups.length})`;
+      document.getElementById('kpi-total-equity').textContent = `${totalEquity.toFixed(2)}%`;
+      document.getElementById('kpi-total-retainer').textContent = `$${(totalRetainer / 1000).toFixed(1)}k`;
+
+      previewPayoutSplit();
+      renderSaaSEstimator();
+      renderAcademicGateway();
+    }
+
+    // =========================================================================
+    // 3. INTEGRATED 8-PHASE MASTER ROADMAP
+    // =========================================================================
+    function filterRoadmap(group) {
+      state.roadmapFilter = group;
+      saveState(true);
+      ['ALL', 'LAUNCHPAD', 'VENTURE'].forEach(g => {
+        const btn = document.getElementById(`rm-filter-${g}`);
+        if (g === group) {
+          btn.className = 'px-3 py-1.5 rounded-xl bg-cyan-600 text-white text-xs font-mono font-semibold transition';
+        } else {
+          btn.className = 'px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white text-xs font-mono transition';
+        }
+      });
+      renderRoadmap();
+    }
+
+    function renderRoadmap() {
+      const grid = document.getElementById('roadmap-grid');
+      grid.innerHTML = '';
+      const filtered = ROADMAP_PHASES.filter(p => state.roadmapFilter === 'ALL' || p.group === state.roadmapFilter);
+
+      filtered.forEach(p => {
+        const isVenture = p.group === 'VENTURE';
+        const badgeStyle = isVenture
+          ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+          : 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30';
+
+        const card = document.createElement('div');
+        card.className = 'bg-slate-900/70 border border-slate-800 hover:border-slate-700 rounded-2xl p-5 flex flex-col justify-between space-y-4 transition';
+        card.innerHTML = `
+          <div class="space-y-2.5">
+            <span class="inline-block text-[10px] font-mono font-bold px-2.5 py-1 rounded-full border ${badgeStyle}">
+              ${p.badge}
+            </span>
+            <h3 class="text-base font-bold text-white leading-snug">${p.title}</h3>
+          </div>
+          <div class="space-y-2.5 text-xs">
+            <div class="bg-slate-950/90 border border-slate-800/90 rounded-xl p-3">
+              <div class="font-mono text-[10px] uppercase text-cyan-400 font-semibold mb-1">Countdown &amp; Launchpad Track</div>
+              <p class="text-slate-300 leading-relaxed">${p.launchpad}</p>
+            </div>
+            <div class="bg-slate-950/90 border border-emerald-500/20 rounded-xl p-3">
+              <div class="font-mono text-[10px] uppercase text-emerald-400 font-semibold mb-1">$1B Founder &amp; Equity Track</div>
+              <p class="text-slate-300 leading-relaxed">${p.venture}</p>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 4. 19 NIGERIAN & GLOBAL STARTUP DIRECTORIES
+    // =========================================================================
+    function setDirectoryFilter(cat) {
+      state.dirFilter = cat;
+      saveState(true);
+      ['all', 'ai', 'fintech', 'nigeria', 'remote'].forEach(c => {
+        const btn = document.getElementById(`dir-tab-${c}`);
+        if (c === cat) {
+          btn.className = 'px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-mono font-semibold transition';
+        } else {
+          btn.className = 'px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white text-xs font-mono transition';
+        }
+      });
+      renderDirectories();
+    }
+
+    function renderDirectories() {
+      // Update live counts
+      document.getElementById('count-ai').textContent = STARTUP_DIRECTORIES.filter(d => d.categories.includes('ai')).length;
+      document.getElementById('count-fintech').textContent = STARTUP_DIRECTORIES.filter(d => d.categories.includes('fintech')).length;
+      document.getElementById('count-nigeria').textContent = STARTUP_DIRECTORIES.filter(d => d.categories.includes('nigeria')).length;
+      document.getElementById('count-remote').textContent = STARTUP_DIRECTORIES.filter(d => d.categories.includes('remote')).length;
+
+      const filtered = STARTUP_DIRECTORIES.filter(d => state.dirFilter === 'all' || d.categories.includes(state.dirFilter));
+      document.getElementById('dir-count-pill').textContent = `Showing ${filtered.length} of ${STARTUP_DIRECTORIES.length} Platforms`;
+
+      const grid = document.getElementById('directories-grid');
+      grid.innerHTML = '';
+
+      filtered.forEach(d => {
+        const isNigeria = d.categories.includes('nigeria');
+        const badgeClass = isNigeria
+          ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+          : 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30';
+
+        const card = document.createElement('div');
+        card.className = 'bg-slate-900/70 border border-slate-800 hover:border-emerald-500/40 rounded-2xl p-5 flex flex-col justify-between space-y-4 transition';
+        card.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-base font-bold text-white">${d.name}</h3>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full border whitespace-nowrap ${badgeClass}">
+                ${d.badge}
+              </span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${d.tags.map(t => `<span class="text-[10px] font-mono px-2 py-0.5 rounded-md bg-slate-950 border border-slate-800 text-slate-300">${t}</span>`).join('')}
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">${d.tip}</p>
+          </div>
+          <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between">
+            <span class="text-[11px] font-mono text-slate-500">#${String(d.id).padStart(2, '0')}</span>
+            <a href="${d.url}" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs font-mono font-semibold transition">
+              <span>Open Directory</span>
+              <span>&nearr;</span>
+            </a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 5. EQUITY CRM & VERTICAL-TAILORED TROJAN HORSE PITCH GENERATOR
+    // =========================================================================
+    function addStartupDeal(e) {
+      e.preventDefault();
+      const company = document.getElementById('crm-company').value.trim();
+      const vertical = document.getElementById('crm-vertical').value;
+      const stage = document.getElementById('crm-stage').value;
+      const retainer = Number(document.getElementById('crm-retainer').value) || 0;
+      const equity = Number(document.getElementById('crm-equity').value) || 0;
+      const status = document.getElementById('crm-status').value;
+      const bug = document.getElementById('crm-bug').value.trim() || 'edge-case regression & API latency bottleneck found during live audit';
+
+      state.startups.unshift({
+        id: 'st_' + Date.now(),
+        company,
+        vertical,
+        stage,
+        retainer,
+        equity,
+        status,
+        bug
+      });
+
+      e.target.reset();
+      document.getElementById('crm-retainer').value = 1500;
+      document.getElementById('crm-equity').value = 0.75;
+      saveState();
+      renderCRMTable();
+      renderWealthHero();
+    }
+
+    function updateDealStatus(id, newStatus) {
+      const item = state.startups.find(s => s.id === id);
+      if (!item) return;
+      item.status = newStatus;
+      saveState();
+      renderCRMTable();
+      renderWealthHero();
+    }
+
+    function deleteStartupDeal(id) {
+      state.startups = state.startups.filter(s => s.id !== id);
+      saveState();
+      renderCRMTable();
+      renderWealthHero();
+    }
+
+    function loadDealIntoPitch(id) {
+      const item = state.startups.find(s => s.id === id);
+      if (!item) return;
+      document.getElementById('pitch-company-input').value = item.company;
+      document.getElementById('pitch-vertical-select').value = item.vertical;
+      document.getElementById('pitch-bug-input').value = item.bug;
+      generateTrojanPitch();
+      document.getElementById('pitch-textarea').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast(`Loaded ${item.company} into Pitch Generator`);
+    }
+
+    function renderCRMTable() {
+      const tbody = document.getElementById('crm-table-body');
+      tbody.innerHTML = '';
+
+      if (state.startups.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-6 px-4 text-center text-xs font-mono text-slate-500">No target startups logged yet. Add one above.</td></tr>`;
+        return;
+      }
+
+      const statusStyles = {
+        'Diagnostic Sent': 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
+        'In Talks': 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+        'Active Equity': 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+      };
+
+      state.startups.forEach(s => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-950/60 transition';
+        tr.innerHTML = `
+          <td class="py-3 px-4">
+            <div class="font-bold text-white">${s.company}</div>
+            <div class="text-[11px] font-mono text-slate-400 mt-0.5">${s.vertical}</div>
+          </td>
+          <td class="py-3 px-3 font-mono text-xs text-slate-300">${s.stage}</td>
+          <td class="py-3 px-3 font-mono text-xs">
+            <div class="text-cyan-300">$${Number(s.retainer).toLocaleString()}/mo</div>
+            <div class="text-amber-400 font-bold">${Number(s.equity).toFixed(2)}% eq</div>
+          </td>
+          <td class="py-3 px-3">
+            <select onchange="updateDealStatus('${s.id}', this.value)"
+                    class="text-[11px] font-mono rounded-lg px-2 py-1 border ${statusStyles[s.status] || statusStyles['Diagnostic Sent']} focus:outline-none">
+              ${['Diagnostic Sent', 'In Talks', 'Active Equity'].map(st =>
+                `<option value="${st}" ${s.status === st ? 'selected' : ''} class="bg-slate-900 text-white">${st}</option>`
+              ).join('')}
+            </select>
+          </td>
+          <td class="py-3 px-4 text-right whitespace-nowrap space-x-1.5">
+            <button onclick="loadDealIntoPitch('${s.id}')" class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-[11px] font-mono font-semibold transition">
+              Load Pitch
+            </button>
+            <button onclick="deleteStartupDeal('${s.id}')" title="Delete" class="px-2 py-1 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs font-mono transition">
+              &times;
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function generateTrojanPitch() {
+      const company = document.getElementById('pitch-company-input').value.trim() || '[Startup Name]';
+      const vertical = document.getElementById('pitch-vertical-select').value;
+      const bug = document.getElementById('pitch-bug-input').value.trim() || '[specific edge-case bug found]';
+
+      const stackAngles = {
+        'AI / LLM': {
+          audit: 'AI reliability & LLM guardrail diagnostic',
+          tools: 'Playwright + TypeScript CI/CD automation, OWASP LLM security scanning, and Promptfoo hallucination regression suites',
+          impact: 'ship agent updates faster without silent hallucinations or prompt-injection leaks'
+        },
+        'FinTech / Payments': {
+          audit: 'payment flow, API concurrency & database integrity diagnostic',
+          tools: 'Playwright + TypeScript E2E checkout tests, Grafana k6 spike/load testing, and PostgreSQL ACID state assertions',
+          impact: 'eliminate webhook race conditions, double-credits, and checkout regressions before peak transaction volume'
+        },
+        'B2B SaaS': {
+          audit: 'end-to-end workflow & API regression diagnostic',
+          tools: 'zero-flake Playwright + TypeScript CI/CD pipelines, API contract verification, and Grafana k6 latency benchmarking',
+          impact: 'let your engineers deploy daily without breaking core customer workspaces'
+        },
+        'HealthTech / E-Com': {
+          audit: 'security access-control & high-traffic checkout diagnostic',
+          tools: 'Playwright + TypeScript E2E automation, OWASP API/JWT security scans, and Grafana k6 concurrency testing',
+          impact: 'protect sensitive records and prevent cart/API failures under traffic surges'
+        },
+        'Nigeria Ecosystem': {
+          audit: 'live product QA, API resilience & high-concurrency load diagnostic',
+          tools: 'Playwright + TypeScript E2E automation, Grafana k6 spike testing, and PostgreSQL/API state verification',
+          impact: 'prevent failed transactions, API timeouts, and production regressions as user volume scales'
+        }
+      };
+
+      const cfg = stackAngles[vertical] || stackAngles['AI / LLM'];
+
+      const message = `Hi ${company} team,
+
+I ran a quick 15-minute ${cfg.audit} on ${company}'s live product today and caught a critical edge case your current tests might be missing:
+• Finding: ${bug}.
+
+I'm a QA Software Engineer specializing in ${cfg.tools} for fast-shipping teams.
+
+I can wire an automated regression & verification suite directly into your CI/CD pipeline this week so you ${cfg.impact}. Open to a flexible monthly retainer plus a small advisor equity stake (0.5%–1.0%)?
+
+Best,
+As-Sakhowy`;
+
+      document.getElementById('pitch-textarea').value = message;
+    }
+
+    function copyTrojanPitch() {
+      const textarea = document.getElementById('pitch-textarea');
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('Cold outreach pitch copied to clipboard');
+      } catch (err) {
+        showToast('Press Ctrl+C / Cmd+C to copy');
+      }
+    }
+
+    // =========================================================================
+    // 6. PAIN-POINT LOG, 78-WEEK STREAK & VENTURE CHECKLIST
+    // =========================================================================
+    function addPainPoint(e) {
+      e.preventDefault();
+      const platform = document.getElementById('pain-platform').value.trim();
+      const cost = document.getElementById('pain-cost').value.trim();
+      const desc = document.getElementById('pain-desc').value.trim();
+
+      state.painPoints.unshift({
+        id: 'pp_' + Date.now(),
+        platform,
+        cost,
+        desc
+      });
+
+      e.target.reset();
+      saveState();
+      renderPainPoints();
+    }
+
+    function deletePainPoint(id) {
+      state.painPoints = state.painPoints.filter(p => p.id !== id);
+      saveState();
+      renderPainPoints();
+    }
+
+    function renderPainPoints() {
+      document.getElementById('pain-count-badge').textContent = `${state.painPoints.length} / 25 Logged`;
+      const list = document.getElementById('pain-list');
+      list.innerHTML = '';
+
+      if (state.painPoints.length === 0) {
+        list.innerHTML = `<div class="text-xs font-mono text-slate-500 text-center py-6">No pain points logged yet. Record failures from your evaluation & QA gigs above.</div>`;
+        return;
+      }
+
+      state.painPoints.forEach(p => {
+        const div = document.createElement('div');
+        div.className = 'bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 flex items-start justify-between gap-3';
+        div.innerHTML = `
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-mono font-bold text-cyan-400">${p.platform}</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-red-500/10 text-red-300 border border-red-500/25">Risk: ${p.cost}</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">${p.desc}</p>
+          </div>
+          <button onclick="deletePainPoint('${p.id}')" class="text-slate-500 hover:text-red-400 font-mono text-sm px-1.5">&times;</button>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function adjustStreak(delta) {
+      state.streakWeeks = Math.min(78, Math.max(0, (Number(state.streakWeeks) || 0) + delta));
+      saveState();
+      renderStreakAndChecklist();
+    }
+
+    function toggleChecklistItem(id) {
+      const item = state.checklist.find(c => c.id === id);
+      if (!item) return;
+      item.done = !item.done;
+      saveState();
+      renderStreakAndChecklist();
+    }
+
+    function renderStreakAndChecklist() {
+      const weeks = Number(state.streakWeeks) || 0;
+      document.getElementById('streak-display').textContent = `${weeks} / 78`;
+      document.getElementById('streak-bar').style.width = `${Math.min(100, (weeks / 78) * 100)}%`;
+
+      const doneCount = state.checklist.filter(c => c.done).length;
+      document.getElementById('checklist-progress-badge').textContent = `${doneCount} / ${state.checklist.length} Done`;
+
+      const container = document.getElementById('venture-checklist');
+      container.innerHTML = '';
+
+      state.checklist.forEach(item => {
+        const label = document.createElement('label');
+        label.className = `flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition ${
+          item.done
+            ? 'bg-emerald-500/10 border-emerald-500/30 text-slate-300'
+            : 'bg-slate-950/90 border-slate-800 hover:border-slate-700 text-slate-200'
+        }`;
+        label.innerHTML = `
+          <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleChecklistItem('${item.id}')"
+                 class="mt-0.5 w-4 h-4 rounded accent-emerald-500 cursor-pointer" />
+          <span class="text-xs leading-relaxed ${item.done ? 'line-through text-slate-400' : ''}">${item.text}</span>
+        `;
+        container.appendChild(label);
+      });
+    }
+
+    // =========================================================================
+    // INITIALIZE APPLICATION ON LOAD
+    // =========================================================================
+    function renderAll() {
+      renderWealthHero();
+      filterRoadmap(state.roadmapFilter || 'ALL');
+      setDirectoryFilter(state.dirFilter || 'all');
+      renderCRMTable();
+      generateTrojanPitch();
+      renderPainPoints();
+      renderStreakAndChecklist();
+    }
+
+    window.addEventListener('DOMContentLoaded', renderAll);
+  </script>
+
+  <!-- Mobile hamburger menu behavior -->
+  <script>
+    (function () {
+      var btn = document.getElementById('menu-toggle');
+      var menu = document.getElementById('header-menu');
+      var iconMenu = document.getElementById('icon-menu');
+      var iconClose = document.getElementById('icon-close');
+      if (!btn || !menu) return;
+      function setOpen(open) {
+        menu.classList.toggle('hidden', !open);
+        iconMenu.classList.toggle('hidden', open);
+        iconClose.classList.toggle('hidden', !open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      }
+      function isOpen() { return btn.getAttribute('aria-expanded') === 'true'; }
+      btn.addEventListener('click', function () { setOpen(!isOpen()); });
+      menu.querySelectorAll('.menu-link').forEach(function (a) {
+        a.addEventListener('click', function () { setOpen(false); });
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+      document.addEventListener('click', function (e) {
+        if (isOpen() && !menu.contains(e.target) && !btn.contains(e.target)) setOpen(false);
+      });
+      window.matchMedia('(min-width: 1280px)').addEventListener('change', function (e) {
+        if (e.matches) setOpen(false);
+      });
+    })();
+  </script>
+</body>
+</html>
